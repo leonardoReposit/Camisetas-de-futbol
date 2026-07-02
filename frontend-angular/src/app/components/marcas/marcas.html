@@ -1,0 +1,57 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Marcas</h1>
+    <button class="btn btn-primary" (click)="openCreate()">+ Crear Marca</button>
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>ID</th><th>Imagen</th><th>Nombre</th><th>Activo</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @for (item of items; track item.idMarca) {
+            <tr>
+              <td>{{ item.idMarca }}</td>
+              <td>@if (item.imagenUrl) { <img [src]="item.imagenUrl" class="thumb" /> }</td>
+              <td>{{ item.nombreMarca }}</td>
+              <td><span class="badge" [class.badge-success]="item.activo" [class.badge-danger]="!item.activo">{{ item.activo ? 'Sí' : 'No' }}</span></td>
+              <td class="actions-cell">
+                <button class="btn btn-outline btn-sm" (click)="openEdit(item)">Editar</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idMarca)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (modalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Crear' : 'Editar' }} Marca</h2>
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input [(ngModel)]="form.nombreMarca" name="nombreMarca" required />
+        </div>
+        <div class="form-group">
+          <label>URL Imagen</label>
+          <input [(ngModel)]="form.imagenUrl" name="imagenUrl" placeholder="Opcional" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="form.activo" name="activo" /> Activo
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

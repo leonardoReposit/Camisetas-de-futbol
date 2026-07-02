@@ -1,0 +1,854 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\boletas\\checkoutrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\boletas\\checkoutrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\usuariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\usuariorepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\rolescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\rolrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\rolrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\tiporepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\tiporepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\marcarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\marcarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\boleta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\boleta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\camisetascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\camisetascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\detalles\\detalleresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\detalles\\detalleresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\tipo\\tiporequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\tipo\\tiporequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\boletarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\boletarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\detallerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\detallerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\iusuariosrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\iusuariosrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\detalle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\detalle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\detallescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\detallescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\rolservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\rolservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\detallesservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\detallesservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\usuarioscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\boletascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\boletascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\camiseta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\camiseta.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\tiposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\tiposcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\controllers\\marcascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\controllers\\marcascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\imarcasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\imarcasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\boletaservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\boletaservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\camisetasservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\camisetasservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\icamisetasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\icamisetasrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\usuariosservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\usuariosservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\tiposservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\tiposservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\services\\marcasservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\services\\marcasservices.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\idetallesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\idetallesrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\iboletarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\iboletarepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\itiposrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\itiposrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\repositories\\irolrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\repositories\\irolrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\roles\\rolrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\roles\\rolrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\roles\\rolresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\roles\\rolresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\marcas\\marcaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\marcas\\marcaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\marcas\\marcarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\marcas\\marcarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\detalles\\detallerequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\detalles\\detallerequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\boletas\\boletaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\boletas\\boletaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\boletas\\boletarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\boletas\\boletarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\camisetas\\camisetaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\camisetas\\camisetaresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\camisetas\\camisetarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\camisetas\\camisetarequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\usuarios\\usuarioresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\usuarios\\usuarioresponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\usuarios\\usuariorequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\usuarios\\usuariorequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\dto\\tipo\\tiporesponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\dto\\tipo\\tiporesponsedto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\usuario.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\tipo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\tipo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\rol.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|d:\\portafolio\\venta-de-camisetas-futbol\\futbolcamisetasapi\\futbolcamisetasapi\\models\\marca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{0D4295F9-8EB7-FBC2-7BC1-A17E1C5B7823}|FutbolCamisetasAPI\\FutbolCamisetasAPI.csproj|solutionrelative:futbolcamisetasapi\\models\\marca.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CheckoutRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\CheckoutRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Boletas\\CheckoutRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\CheckoutRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Boletas\\CheckoutRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-01T23:04:51.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "MarcaRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\MarcaRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\MarcaRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\MarcaRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\MarcaRepository.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:18:38.229Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "UsuarioRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\UsuarioRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\UsuarioRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\UsuarioRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\UsuarioRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:15:45.295Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "TipoRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\TipoRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\TipoRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\TipoRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\TipoRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:15:43.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RolRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\RolRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\RolRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\RolRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\RolRepository.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:15:37.518Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RolesController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\RolesController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\RolesController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\RolesController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\RolesController.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAmwAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:07:13.508Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Program.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Program.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Program.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Program.cs",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAIwFkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:54:00.897Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "DetalleRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\DetalleRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\DetalleRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\DetalleRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\DetalleRepository.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:18:47.789Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BoletaRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\BoletaRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\BoletaRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\BoletaRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\BoletaRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T23:18:57.202Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "RolServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\RolServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\RolServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\RolServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\RolServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:20:48.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "DetallesController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\DetallesController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\DetallesController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\DetallesController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\DetallesController.cs",
+              "ViewState": "AgIAAGgAAAAAAAAAAAAAwHoAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:14:01.419Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Detalle.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Detalle.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Detalle.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Detalle.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Detalle.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAwwAcAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:29.076Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\appsettings.json",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\appsettings.json",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\appsettings.json",
+              "RelativeToolTip": "FutbolCamisetasAPI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-29T17:22:58.805Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "IUsuariosRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IUsuariosRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\IUsuariosRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IUsuariosRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\IUsuariosRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwAoAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:42.963Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\appsettings.Development.json",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\appsettings.Development.json",
+              "RelativeToolTip": "FutbolCamisetasAPI\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-29T20:52:48.297Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "UsuariosController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\UsuariosController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\UsuariosController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\UsuariosController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\UsuariosController.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAYwH0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:07:22.055Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "DetallesServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\DetallesServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\DetallesServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\DetallesServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\DetallesServices.cs",
+              "ViewState": "AgIAACwAAAAAAAAAAAAuwD8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:55.166Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "BoletasController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\BoletasController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\BoletasController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\BoletasController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\BoletasController.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAAwGYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:11:45.119Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Boleta.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Boleta.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Boleta.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Boleta.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Boleta.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAowAsAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:21.321Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "CamisetasController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\CamisetasController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\CamisetasController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\CamisetasController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\CamisetasController.cs",
+              "ViewState": "AgIAAGkAAAAAAAAAAAAAwHwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T18:09:19.044Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Camiseta.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Camiseta.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Camiseta.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Camiseta.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Camiseta.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAwwBEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:25.391Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "MarcasController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\MarcasController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\MarcasController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\MarcasController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\MarcasController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:50:44.654Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "IMarcasRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IMarcasRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\IMarcasRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IMarcasRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\IMarcasRepository.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAwwA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:24.159Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "TiposController.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\TiposController.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Controllers\\TiposController.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Controllers\\TiposController.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Controllers\\TiposController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:42:47.929Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "ICamisetasRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\ICamisetasRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\ICamisetasRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\ICamisetasRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\ICamisetasRepository.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAmwAUAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:21:55.368Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "UsuariosServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\UsuariosServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\UsuariosServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\UsuariosServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\UsuariosServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:23:01.785Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "TiposServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\TiposServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\TiposServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\TiposServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\TiposServices.cs",
+              "ViewState": "AgIAACIAAAAAAAAAAAAYwDYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:51:01.854Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "BoletaServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\BoletaServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\BoletaServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\BoletaServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\BoletaServices.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAYwDoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:42:03.356Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "CamisetasServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\CamisetasServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\CamisetasServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\CamisetasServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\CamisetasServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:53.531Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "MarcasServices.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\MarcasServices.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Services\\MarcasServices.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Services\\MarcasServices.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Services\\MarcasServices.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:55.791Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "IDetallesRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IDetallesRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\IDetallesRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IDetallesRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\IDetallesRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:19.73Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "IBoletaRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IBoletaRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\IBoletaRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IBoletaRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\IBoletaRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:21:48.381Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "ITiposRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\ITiposRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\ITiposRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\ITiposRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\ITiposRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:35.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "IRolRepository.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IRolRepository.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Repositories\\IRolRepository.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Repositories\\IRolRepository.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Repositories\\IRolRepository.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAwwA8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:22:30.038Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "RolRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\ROLES\\RolRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\ROLES\\RolRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\ROLES\\RolRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\ROLES\\RolRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:27:38.597Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "RolResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\ROLES\\RolResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\ROLES\\RolResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\ROLES\\RolResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\ROLES\\RolResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:27:46.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "MarcaResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Marcas\\MarcaResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Marcas\\MarcaResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Marcas\\MarcaResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Marcas\\MarcaResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:26:51.384Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "MarcaRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Marcas\\MarcaRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Marcas\\MarcaRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Marcas\\MarcaRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Marcas\\MarcaRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:26:28.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DetalleResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Detalles\\DetalleResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Detalles\\DetalleResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Detalles\\DetalleResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Detalles\\DetalleResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:29:20.592Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "DetalleRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Detalles\\DetalleRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Detalles\\DetalleRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Detalles\\DetalleRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Detalles\\DetalleRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:29:06.399Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "BoletaResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\BoletaResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Boletas\\BoletaResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\BoletaResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Boletas\\BoletaResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:28:48.86Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "BoletaRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\BoletaRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Boletas\\BoletaRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Boletas\\BoletaRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Boletas\\BoletaRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:28:39.136Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "CamisetaResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:28:29.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "CamisetaRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Camisetas\\CamisetaRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:28:20.268Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "UsuarioResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:28:07.152Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "UsuarioRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Usuarios\\UsuarioRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:27:59.069Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "TipoResponseDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Tipo\\TipoResponseDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Tipo\\TipoResponseDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Tipo\\TipoResponseDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Tipo\\TipoResponseDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:27:10.617Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "TipoRequestDTO.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Tipo\\TipoRequestDTO.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\DTO\\Tipo\\TipoRequestDTO.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\DTO\\Tipo\\TipoRequestDTO.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\DTO\\Tipo\\TipoRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-29T17:27:01.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "Marca.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Marca.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Marca.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Marca.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Marca.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:33.095Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "Rol.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Rol.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Rol.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Rol.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Rol.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:36.811Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "Tipo.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Tipo.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Tipo.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Tipo.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Tipo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:48:40.311Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "Usuario.cs",
+              "DocumentMoniker": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Usuario.cs",
+              "RelativeDocumentMoniker": "FutbolCamisetasAPI\\Models\\Usuario.cs",
+              "ToolTip": "D:\\Portafolio\\VENTA-DE-CAMISETAS-FUTBOL\\FutbolCamisetasAPI\\FutbolCamisetasAPI\\Models\\Usuario.cs",
+              "RelativeToolTip": "FutbolCamisetasAPI\\Models\\Usuario.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAwwAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-25T21:47:46.744Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

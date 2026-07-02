@@ -1,0 +1,54 @@
+<div class="register-page">
+  <div class="register-left">
+    <div class="left-content">
+      <div class="left-stripe"></div>
+      <div class="left-label">FIFA WORLD CUP</div>
+      <div class="left-trophies">
+        <span class="trophy">🏆</span>
+        <span class="trophy">🏆</span>
+        <span class="trophy">🏆</span>
+      </div>
+      <h1 class="left-title">FÚTBOL<br/>CAMISETAS</h1>
+      <p class="left-text">Únete a la comunidad<br/>de los verdaderos fanáticos</p>
+      <div class="left-features">
+        <div class="feature">ORIGINAL</div>
+        <div class="feature">RÁPIDO</div>
+        <div class="feature">GARANTIZADO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="register-right">
+    <div class="register-card">
+      <app-logo [size]="56"></app-logo>
+      <h2 class="register-title">CREAR CUENTA</h2>
+      <p class="register-subtitle">Regístrate en Fútbol Camisetas</p>
+
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      @if (success) { <div class="alert alert-success">{{ success }}</div> }
+
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Nombre completo</label>
+          <input name="nombre" [(ngModel)]="nombre" placeholder="Tu nombre" required />
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico</label>
+          <input type="email" name="email" [(ngModel)]="email" placeholder="tu@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Contraseña</label>
+          <input type="password" name="password" [(ngModel)]="password" placeholder="Mínimo 6 caracteres" required minlength="6" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="loading">
+          @if (loading) { REGISTRANDO... } @else { REGISTRARSE }
+        </button>
+      </form>
+
+      <p class="register-footer">
+        ¿Ya tienes cuenta? <a routerLink="/login">INICIAR SESIÓN</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <app-logo [size]="40"></app-logo>
+      <div>
+        <span class="sidebar-title">Fútbol Camisetas</span>
+        <span class="sidebar-user">{{ auth.user?.nombre || 'Usuario' }} ({{ auth.rol }})</span>
+      </div>
+    </div>
+    <div class="sidebar-stripes"><span></span><span></span><span></span></div>
+    <nav class="sidebar-nav">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"><span class="nav-icon">📊</span> Dashboard</a>
+      @if (auth.isAdmin) {
+        <a class="nav-link" routerLink="/camisetas" routerLinkActive="active"><span class="nav-icon">👕</span> Camisetas</a>
+      } @else {
+        <a class="nav-link" routerLink="/tienda" routerLinkActive="active"><span class="nav-icon">🛒</span> Tienda</a>
+      }
+      @if (auth.isAdmin) {
+        <a class="nav-link" routerLink="/equipos" routerLinkActive="active"><span class="nav-icon">⚽</span> Equipos</a>
+        <a class="nav-link" routerLink="/marcas" routerLinkActive="active"><span class="nav-icon">🏷️</span> Marcas</a>
+        <a class="nav-link" routerLink="/usuarios" routerLinkActive="active"><span class="nav-icon">👥</span> Usuarios</a>
+        <a class="nav-link" routerLink="/roles" routerLinkActive="active"><span class="nav-icon">🔑</span> Roles</a>
+        <a class="nav-link" routerLink="/tipos" routerLinkActive="active"><span class="nav-icon">🏷️</span> Tipos</a>
+        <a class="nav-link" routerLink="/detalles" routerLinkActive="active"><span class="nav-icon">📝</span> Detalles</a>
+      }
+      <a class="nav-link" routerLink="/boletas" routerLinkActive="active"><span class="nav-icon">🧾</span> Boletas</a>
+    </nav>
+    <div class="sidebar-footer">
+      <button class="btn btn-outline btn-block" (click)="logout()">Cerrar Sesión</button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

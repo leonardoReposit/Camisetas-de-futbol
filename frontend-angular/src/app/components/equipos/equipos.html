@@ -1,0 +1,58 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Equipos</h1>
+    @if (auth.isAdmin) {
+      <button class="btn btn-primary" (click)="openCreate()">+ Crear Equipo</button>
+    }
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nombre</th><th>Imagen</th><th>Activo</th>@if (auth.isAdmin) {<th>Acciones</th>}</tr>
+        </thead>
+        <tbody>
+          @for (item of items; track item.idEquipo) {
+            <tr>
+              <td>{{ item.idEquipo }}</td>
+              <td>{{ item.nombreEquipo }}</td>
+              <td>@if (item.imagenUrl) { <img [src]="item.imagenUrl" class="thumb" /> }</td>
+              <td><span class="badge" [class.badge-success]="item.activo" [class.badge-danger]="!item.activo">{{ item.activo ? 'Sí' : 'No' }}</span></td>
+              @if (auth.isAdmin) {
+                <td class="actions-cell">
+                  <button class="btn btn-outline btn-sm" (click)="openEdit(item)">Editar</button>
+                  <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idEquipo)">Eliminar</button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (modalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Crear' : 'Editar' }} Equipo</h2>
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Nombre del Equipo</label>
+          <input [(ngModel)]="form.nombreEquipo" name="nombreEquipo" required />
+        </div>
+        <div class="form-group">
+          <label>URL Imagen</label>
+          <input [(ngModel)]="form.imagenUrl" name="imagenUrl" placeholder="Opcional" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

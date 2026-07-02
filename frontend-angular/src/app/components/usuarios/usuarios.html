@@ -1,0 +1,64 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Usuarios</h1>
+    <button class="btn btn-primary" (click)="openCreate()">+ Crear Usuario</button>
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>ID</th><th>Nombre</th><th>Email</th><th>Rol</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @for (item of items; track item.idUsuario) {
+            <tr>
+              <td>{{ item.idUsuario }}</td>
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.email }}</td>
+              <td>{{ item.nombreRol }}</td>
+              <td class="actions-cell">
+                <button class="btn btn-outline btn-sm" (click)="openEdit(item)">Editar</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idUsuario)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (modalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Crear' : 'Editar' }} Usuario</h2>
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input [(ngModel)]="form.nombre" name="nombre" required />
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" [(ngModel)]="form.email" name="email" required />
+        </div>
+        @if (modalMode === 'create') {
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input type="password" [(ngModel)]="form.password" name="password" required />
+          </div>
+        }
+        <div class="form-group">
+          <label>Rol</label>
+          <select [(ngModel)]="form.idRol" name="idRol">
+            @for (r of roles; track r.idRol) { <option [value]="r.idRol">{{ r.nombreRol }}</option> }
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

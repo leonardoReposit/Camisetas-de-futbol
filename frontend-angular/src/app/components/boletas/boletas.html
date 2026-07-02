@@ -1,0 +1,81 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Boletas</h1>
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="filtros">
+      <div class="filtro">
+        <label>ID Boleta:</label>
+        <input type="number" [(ngModel)]="filtroId" name="filtroId" placeholder="Filtrar por ID" />
+      </div>
+      <div class="filtro">
+        <label>Fecha:</label>
+        <input type="date" [(ngModel)]="filtroFecha" name="filtroFecha" />
+      </div>
+      @if (filtroId || filtroFecha) {
+        <button class="btn btn-outline btn-sm" (click)="filtroId=''; filtroFecha=''">Limpiar</button>
+      }
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>ID</th><th>Usuario</th><th>Fecha</th><th>Total</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @for (item of filteredItems; track item.idBoleta) {
+            <tr>
+              <td>{{ item.idBoleta }}</td>
+              <td>{{ item.nombreUsuario }}</td>
+              <td>{{ item.fechaVenta || '' }}</td>
+              <td>S/{{ item.total.toFixed(2) }}</td>
+              <td class="actions-cell">
+                <button class="btn btn-outline btn-sm" (click)="verDetalle(item)">Ver</button>
+                @if (auth.isAdmin) {
+                  <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idBoleta)">Eliminar</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (detalleModal) {
+  <div class="modal-overlay" (click)="cerrarDetalle()">
+    <div class="modal modal-detalle" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Detalle de Boleta #{{ boletaSeleccionada?.idBoleta }}</h2>
+        <button class="btn-close" (click)="cerrarDetalle()">✕</button>
+      </div>
+      @if (boletaSeleccionada) {
+        <div class="boleta-summary">
+          <p><strong>Usuario:</strong> {{ boletaSeleccionada.nombreUsuario }}</p>
+          <p><strong>Fecha:</strong> {{ boletaSeleccionada.fechaVenta || '' }}</p>
+        </div>
+      }
+      @if (cargandoDetalle) { <div class="loading">Cargando detalle...</div> }
+      @if (!cargandoDetalle) {
+        <table class="detalle-table">
+          <thead><tr><th>Camiseta</th><th>Marca</th><th>Tipo</th><th>Cant</th><th>Precio Unit</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            @for (d of detalleItems; track d.idDetalle) {
+              <tr>
+                <td>{{ d.nombreCamiseta }}</td>
+                <td>{{ d.nombreMarca }}</td>
+                <td>{{ d.nombreTipo }}</td>
+                <td>{{ d.cantidad }}</td>
+                <td>S/{{ d.precioUnit.toFixed(2) }}</td>
+                <td>S/{{ d.subtotal.toFixed(2) }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot>
+            <tr><td colspan="5" class="text-right"><strong>Total:</strong></td><td><strong>S/{{ boletaSeleccionada?.total?.toFixed(2) }}</strong></td></tr>
+          </tfoot>
+        </table>
+      }
+    </div>
+  </div>
+}

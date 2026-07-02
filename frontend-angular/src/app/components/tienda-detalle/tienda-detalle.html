@@ -1,0 +1,105 @@
+<div class="page">
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alert alert-success">{{ mensaje }}</div> }
+
+  @if (loading) { <div class="loading">Cargando...</div> }
+
+  @if (!loading && camiseta) {
+    <a class="btn btn-outline" routerLink="/tienda">← Volver a Tienda</a>
+
+    <div class="detalle-layout">
+      <div class="detalle-imagen">
+        @if (camiseta.imagenUrl) { <img [src]="camiseta.imagenUrl" /> }
+        @else { <div class="detalle-img-placeholder">👕</div> }
+      </div>
+      <div class="detalle-info">
+        <h1>{{ camiseta.nombreEquipo || camiseta.nombre }}</h1>
+        <p class="detalle-precio">S/{{ camiseta.precio.toFixed(2) }}</p>
+        <p class="detalle-nombre-marca">{{ nombreMarcaActual }} · {{ nombreTipoActual }}</p>
+
+        <div class="detalle-opciones">
+          <div class="opcion">
+            <label>Talla:</label>
+            <select [(ngModel)]="camiseta.talla" name="talla" (ngModelChange)="cambiarTalla()">
+              @for (t of tallas; track t) {
+                <option [value]="t">{{ t }}</option>
+              }
+            </select>
+          </div>
+          <div class="opcion">
+            <label>Marca:</label>
+            <select [(ngModel)]="camiseta.idMarca" name="idMarca" (ngModelChange)="cambiarMarca()">
+              @for (m of marcas; track m.idMarca) {
+                <option [value]="m.idMarca">{{ m.nombreMarca }}</option>
+              }
+            </select>
+          </div>
+          <div class="opcion">
+            <label>Tipo:</label>
+            <select [(ngModel)]="camiseta.idTipo" name="idTipo" (ngModelChange)="cambiarTipo()">
+              @for (t of tipos; track t.idTipo) {
+                <option [value]="t.idTipo">{{ t.nombreTipo }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <div class="detalle-cantidad">
+          <label>Cantidad:</label>
+          <div class="cantidad-control">
+            <button class="btn btn-sm btn-outline" (click)="decrementar()">-</button>
+            <input type="number" [(ngModel)]="cantidad" name="cantidad" min="1" [max]="camiseta.stock" />
+            <button class="btn btn-sm btn-outline" (click)="incrementar()">+</button>
+          </div>
+        </div>
+        @if (!camiseta.activo || camiseta.stock === 0) {
+          <span class="btn btn-lg btn-agotado">Agotado</span>
+        } @else {
+          @if (camiseta.stock < 10) { <p class="stock-warning">Poco stock: {{ camiseta.stock }} und.</p> }
+          <button class="btn btn-primary btn-lg" (click)="agregarAlCarrito()">Agregar al Carrito</button>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- floating cart button -->
+  @if (cartCount > 0) {
+    <button class="cart-fab" (click)="toggleCart()">
+      🛒 <span class="cart-badge">{{ cartCount }}</span>
+    </button>
+  }
+
+  <!-- cart modal -->
+  @if (showCart) {
+    <div class="cart-overlay" (click)="toggleCart()">
+      <div class="cart-modal" (click)="$event.stopPropagation()">
+        <div class="cart-modal-header">
+          <h2>Carrito ({{ cart.length }})</h2>
+          <button class="btn-close" (click)="toggleCart()">✕</button>
+        </div>
+        @if (cart.length === 0) {
+          <p class="cart-empty">No hay productos en el carrito</p>
+        }
+        @for (item of cart; track item.idCamiseta) {
+          <div class="cart-item">
+            @if (item.imagenUrl) { <img [src]="item.imagenUrl" class="cart-item-img" /> }
+            <div class="cart-item-info">
+              <strong>{{ item.nombre }}</strong>
+              <span>Talla {{ item.talla }} · S/{{ item.precio.toFixed(2) }} · x{{ item.cantidad }}</span>
+            </div>
+            <div class="cart-item-subtotal">S/{{ (item.precio * item.cantidad).toFixed(2) }}</div>
+            <button class="cart-item-remove" (click)="eliminarItem(item.idCamiseta)" title="Eliminar">✕</button>
+          </div>
+        }
+        @if (cart.length > 0) {
+          <div class="cart-total">
+            <strong>Total: S/{{ total.toFixed(2) }}</strong>
+          </div>
+          <button class="btn btn-primary btn-block" (click)="confirmar()" [disabled]="comprando">
+            {{ comprando ? 'Procesando...' : 'Confirmar Compra' }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

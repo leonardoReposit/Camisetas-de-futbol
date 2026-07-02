@@ -1,0 +1,72 @@
+<div class="page">
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (mensaje) { <div class="alert alert-success">{{ mensaje }}</div> }
+
+  @if (loading) { <div class="loading">Cargando...</div> }
+
+  @if (!loading) {
+    <div class="camisetas-grid">
+      @for (c of camisetas; track c.idCamiseta) {
+        <div class="camiseta-card" [class.agotado]="!c.activo">
+          @if (c.imagenUrl) { <img [src]="c.imagenUrl" class="card-img" /> }
+          @else { <div class="card-img-placeholder">👕</div> }
+          <div class="card-body">
+            <h3>{{ c.nombreEquipo || c.nombre }}</h3>
+            <p class="card-marca">{{ c.nombreMarca }} · {{ c.nombreTipo }}</p>
+            <p class="card-talla">Talla: {{ c.talla }}</p>
+            <p class="card-precio">S/{{ c.precio.toFixed(2) }}</p>
+            @if (!c.activo || c.stock === 0) {
+              <span class="btn btn-block btn-agotado">Agotado</span>
+            } @else if (c.stock < 10) {
+              <a class="btn btn-primary btn-block" [routerLink]="['/tienda/detalle', c.idCamiseta]">Agregar</a>
+              <span class="stock-warning">Poco stock: {{ c.stock }} und.</span>
+            } @else {
+              <a class="btn btn-primary btn-block" [routerLink]="['/tienda/detalle', c.idCamiseta]">Agregar</a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- floating cart button -->
+  @if (cartCount > 0) {
+    <button class="cart-fab" (click)="toggleCart()">
+      🛒 <span class="cart-badge">{{ cartCount }}</span>
+    </button>
+  }
+
+  <!-- cart modal -->
+  @if (showCart) {
+    <div class="cart-overlay" (click)="toggleCart()">
+      <div class="cart-modal" (click)="$event.stopPropagation()">
+        <div class="cart-modal-header">
+          <h2>Carrito ({{ cart.length }})</h2>
+          <button class="btn-close" (click)="toggleCart()">✕</button>
+        </div>
+        @if (cart.length === 0) {
+          <p class="cart-empty">No hay productos en el carrito</p>
+        }
+        @for (item of cart; track item.idCamiseta) {
+          <div class="cart-item">
+            @if (item.imagenUrl) { <img [src]="item.imagenUrl" class="cart-item-img" /> }
+            <div class="cart-item-info">
+              <strong>{{ item.nombre }}</strong>
+              <span>Talla {{ item.talla }} · S/{{ item.precio.toFixed(2) }} · x{{ item.cantidad }}</span>
+            </div>
+            <div class="cart-item-subtotal">S/{{ (item.precio * item.cantidad).toFixed(2) }}</div>
+            <button class="cart-item-remove" (click)="eliminarItem(item.idCamiseta)" title="Eliminar">✕</button>
+          </div>
+        }
+        @if (cart.length > 0) {
+          <div class="cart-total">
+            <strong>Total: S/{{ total.toFixed(2) }}</strong>
+          </div>
+          <button class="btn btn-primary btn-block" (click)="confirmar()" [disabled]="comprando">
+            {{ comprando ? 'Procesando...' : 'Confirmar Compra' }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

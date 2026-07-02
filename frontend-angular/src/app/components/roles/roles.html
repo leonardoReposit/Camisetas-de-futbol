@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Roles</h1>
+    <button class="btn btn-primary" (click)="openCreate()">+ Crear Rol</button>
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="table-wrapper">
+      <table>
+        <thead><tr><th>ID</th><th>Nombre Rol</th><th>Acciones</th></tr></thead>
+        <tbody>
+          @for (item of items; track item.idRol) {
+            <tr>
+              <td>{{ item.idRol }}</td>
+              <td>{{ item.nombreRol }}</td>
+              <td class="actions-cell">
+                <button class="btn btn-outline btn-sm" (click)="openEdit(item)">Editar</button>
+                <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idRol)">Eliminar</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (modalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Crear' : 'Editar' }} Rol</h2>
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Nombre</label>
+          <input [(ngModel)]="form.nombreRol" name="nombreRol" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

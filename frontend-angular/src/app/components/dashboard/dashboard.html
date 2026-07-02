@@ -1,0 +1,52 @@
+@if (stats) {
+  <div class="dashboard">
+    <div class="welcome-section">
+      <div class="welcome-content">
+        <div class="welcome-label">FÚTBOL CAMISETAS</div>
+        <h1 class="welcome-title">{{ auth.user?.nombre }}</h1>
+        <p class="welcome-desc">{{ auth.isAdmin ? 'Panel de administración' : 'Tu tienda de camisetas' }}</p>
+      </div>
+      <div class="welcome-stripe"></div>
+    </div>
+
+    <div class="stats-grid">
+      @if (auth.isAdmin) {
+        <div class="stat-card" (click)="navigate('/camisetas')">
+          <div class="stat-icon">👕</div>
+          <div class="stat-info"><h3>{{ stats.camisetas }}</h3><p>Camisetas</p></div>
+        </div>
+        <div class="stat-card" (click)="navigate('/marcas')">
+          <div class="stat-icon">🏷️</div>
+          <div class="stat-info"><h3>{{ stats.marcas }}</h3><p>Marcas</p></div>
+        </div>
+        <div class="stat-card" (click)="navigate('/usuarios')">
+          <div class="stat-icon">👥</div>
+          <div class="stat-info"><h3>{{ stats.usuarios }}</h3><p>Usuarios</p></div>
+        </div>
+        <div class="stat-card" (click)="navigate('/boletas')">
+          <div class="stat-icon">🧾</div>
+          <div class="stat-info"><h3>{{ stats.boletas }}</h3><p>Boletas</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info"><h3>S/{{ stats.totalVentas.toFixed(2) }}</h3><p>Total Ventas</p></div>
+        </div>
+      } @else {
+        <div class="stat-card" (click)="navigate('/tienda')">
+          <div class="stat-icon">👕</div>
+          <div class="stat-info"><h3>Tienda</h3><p>Ver camisetas</p></div>
+        </div>
+        <div class="stat-card" (click)="navigate('/boletas')">
+          <div class="stat-icon">🧾</div>
+          <div class="stat-info"><h3>{{ stats.boletas }}</h3><p>Mis Boletas</p></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info"><h3>S/{{ stats.totalVentas.toFixed(2) }}</h3><p>Total Gastado</p></div>
+        </div>
+      }
+    </div>
+  </div>
+} @else {
+  <div class="loading">Cargando...</div>
+}

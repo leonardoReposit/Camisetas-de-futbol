@@ -1,0 +1,139 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Camisetas</h1>
+    @if (auth.isAdmin) {
+      <button class="btn btn-primary" (click)="openCreate()">+ Crear Camiseta</button>
+    }
+  </div>
+  @if (error) { <div class="alert alert-error">{{ error }}</div> }
+  @if (loading) { <div class="loading">Cargando...</div> }
+  @if (!loading) {
+    <div class="filtros-bar">
+      <select [(ngModel)]="filtroEquipo">
+        <option value="">Todos los Equipos</option>
+        @for (e of equiposUnicos; track e) { <option [value]="e">{{ e }}</option> }
+      </select>
+      <select [(ngModel)]="filtroMarca">
+        <option value="">Todas las Marcas</option>
+        @for (m of marcasUnicas; track m) { <option [value]="m">{{ m }}</option> }
+      </select>
+      <select [(ngModel)]="filtroTipo">
+        <option value="">Todos los Tipos</option>
+        @for (t of tiposUnicos; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+      <select [(ngModel)]="filtroTalla">
+        <option value="">Todas las Tallas</option>
+        @for (t of tallasUnicas; track t) { <option [value]="t">{{ t }}</option> }
+      </select>
+      <button class="btn btn-outline btn-sm" (click)="filtroEquipo=''; filtroMarca=''; filtroTipo=''; filtroTalla=''">Restablecer</button>
+    </div>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Imagen</th><th>Nombre</th><th>Equipo</th><th>Marca</th><th>Tipo</th><th>Talla</th><th>Precio</th><th>Stock</th><th>Estado</th>@if (auth.isAdmin) {<th>Acciones</th>}</tr>
+        </thead>
+        <tbody>
+          @for (item of filteredItems; track item.idCamiseta) {
+            <tr>
+              <td>{{ item.idCamiseta }}</td>
+              <td>@if (item.imagenUrl) { <img [src]="item.imagenUrl" class="thumb" /> }</td>
+              <td>{{ item.nombre }}</td>
+              <td>{{ item.nombreEquipo }}</td>
+              <td>{{ item.nombreMarca }}</td>
+              <td>{{ item.nombreTipo }}</td>
+              <td>{{ item.talla }}</td>
+              <td>S/{{ item.precio.toFixed(2) }}</td>
+              <td>
+                <span class="stock-badge" [class.stock-bajo]="item.stock > 0 && item.stock < 10" [class.stock-cero]="item.stock === 0">{{ item.stock }}</span>
+              </td>
+              <td>
+                <button class="toggle-btn" [class.active]="item.activo" (click)="toggleActivo(item)" title="Cambiar estado">
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                  <span class="toggle-label" [class.txt-success]="item.activo && item.stock >= 10" [class.txt-warning]="item.activo && item.stock > 0 && item.stock < 10" [class.txt-danger]="!item.activo || item.stock === 0">
+                    {{ !item.activo || item.stock === 0 ? 'Agotado' : (item.stock < 10 ? 'Poco stock' : 'Disponible') }}
+                  </span>
+                </button>
+              </td>
+              @if (auth.isAdmin) {
+                <td class="actions-cell">
+                  <button class="btn btn-outline btn-sm" (click)="openEdit(item)">Editar</button>
+                  <button class="btn btn-danger btn-sm" (click)="deleteItem(item.idCamiseta)">Eliminar</button>
+                </td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>
+
+@if (modalOpen) {
+  <div class="modal-overlay" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h2>{{ modalMode === 'create' ? 'Crear' : 'Editar' }} Camiseta</h2>
+      @if (error) { <div class="alert alert-error">{{ error }}</div> }
+      <form (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label>Equipo</label>
+          <select [(ngModel)]="form.idEquipo" name="idEquipo" (ngModelChange)="onEquipoChange($event)">
+            @for (eq of equipos; track eq.idEquipo) {
+              <option [value]="eq.idEquipo">{{ eq.nombreEquipo }}</option>
+            }
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nombre</label>
+          <input [(ngModel)]="form.nombre" name="nombre" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Marca</label>
+            <select [(ngModel)]="form.idMarca" name="idMarca">
+              @for (m of marcas; track m.idMarca) {
+                <option [value]="m.idMarca">{{ m.nombreMarca }}</option>
+              }
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tipo</label>
+            <select [(ngModel)]="form.idTipo" name="idTipo">
+              @for (t of tipos; track t.idTipo) {
+                <option [value]="t.idTipo">{{ t.nombreTipo }}</option>
+              }
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Talla</label>
+            <select [(ngModel)]="form.talla" name="talla">
+              <option value="XS">XS</option><option value="S">S</option><option value="M">M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Precio</label>
+            <input type="number" step="0.01" [(ngModel)]="form.precio" name="precio" required />
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input type="number" [(ngModel)]="form.stock" name="stock" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>URL Imagen</label>
+          <input [(ngModel)]="form.imagenUrl" name="imagenUrl" placeholder="Opcional" />
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="form.activo" name="activo" /> Disponible
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" (click)="closeModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+}

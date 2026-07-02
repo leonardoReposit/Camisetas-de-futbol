@@ -1,0 +1,1035 @@
+================================================================================
+  RESUMEN COMPLETO DEL PROYECTO: VENTA DE CAMISETAS DE F�TBOL
+================================================================================
+  Fecha del an�lisis: Julio 2026
+  Ubicaci�n: D:\Portafolio\VENTA-DE-CAMISETAS-FUTBOL
+================================================================================
+
+
+=======================================
+1. DESCRIPCI�N GENERAL
+=======================================
+
+Este proyecto es un sistema completo de venta de camisetas de f�tbol (e-commerce)
+que consta de tres capas:
+
+  - BACKEND: API REST construida con ASP.NET Core 8 Web API + Dapper + SQL Server
+  - FRONTEND: Aplicaci�n SPA construida con Angular 22 standalone components
+  - BASE DE DATOS: SQL Server Express con stored procedures para todas las operaciones
+
+El sistema permite:
+  - Gesti�n completa de cat�logo (camisetas, marcas, equipos, tipos, tallas)
+  - Autenticaci�n JWT con dos roles: ADMIN y USUARIO
+  - Tienda virtual con carrito de compras y checkout
+  - Panel de administraci�n para CRUD de todas las entidades
+  - Dashboard con estad�sticas de ventas
+  - Sistema de boletas y detalle de ventas
+  - Control de stock con descuento autom�tico
+  - Migraci�n de contrase�as legacy a hash moderno (PasswordHasher)
+
+Base de datos: futbol_camiseta_db (o futbol_camisetas_db en archivos legacy)
+Backend URL: http://localhost:5025/api
+Frontend URL: http://localhost:4200
+
+
+=======================================
+2. ARQUITECTURA
+=======================================
+
+2.1 BACKEND (ASP.NET Core 8 Web API)
+------------------------------------
+  - Lenguaje: C# 12 / .NET 8
+  - ORM: Dapper 2.1.79 (micro-ORM para SQL Server)
+  - Base de datos: Microsoft.Data.SqlClient 7.0.1
+  - Autenticaci�n: JWT Bearer tokens (Microsoft.AspNetCore.Authentication.JwtBearer 8.0.0)
+  - Documentaci�n: Swagger / Swashbuckle 10.2.2
+  - Patr�n: Controller -> Service -> Repository -> Dapper -> SQL Server
+  - Inyecci�n de dependencias nativa de .NET
+
+  Estructura de capas:
+    Controllers/    -> 8 controladores (puntos de entrada HTTP)
+    Services/       -> 8 servicios (l�gica de negocio y validaciones)
+    Repositories/   -> 8 interfaces + 8 implementaciones (acceso a datos con Dapper)
+    Models/         -> 8 modelos de dominio
+    DTO/            -> 19 DTOs de request/response (en 8 subdirectorios)
+
+  Configuraci�n (appsettings.json):
+    - ConnectionStrings.DefaultConnection: "Server=DESKTOP-6RMDCKT\\SQLEXPRESS;Database=futbol_camiseta_db;Integrated Security=True;TrustServerCertificate=True;MultipleActiveResultSets=True;"
+    - Jwt.Key: "FutbolCamisetasSuperSecretKey2026!@#$%"
+    - Jwt.Issuer: "FutbolCamisetasAPI"
+    - Jwt.Audience: "FutbolCamisetasApp"
+    - Jwt.ExpireDays: 7
+
+2.2 FRONTEND (Angular 22 Standalone)
+------------------------------------
+  - Framework: Angular 22.0.0 (standalone components, sin NgModules)
+  - Lenguaje: TypeScript 6.0
+  - Build: @angular/build 22.0.1 (aplicaci�n basada en Vite)
+  - HTTP: @angular/common/http con HttpClient
+  - Forms: @angular/forms con Template-Driven Forms (ngModel)
+  - Routing: @angular/router con guards
+  - Tests: Vitest 4.0.8 + jsdom 28.0.0
+  - Estilos: CSS vanilla con variables CSS (tema oscuro en sidebar, claro en contenido)
+  - Paquete: npm 11.13.0
+
+  Estructura:
+    services/   -> ApiService (HTTP gen�rico), AuthService (sesi�n localStorage)
+    guards/     -> AuthGuard (protecci�n de rutas)
+    components/ -> 13 componentes standalone
+    app.ts      -> Componente ra�z con RouterOutlet
+    app.routes.ts -> Definici�n de rutas con guards
+
+2.3 BASE DE DATOS (SQL Server Express)
+---------------------------------------
+  - Motor: SQL Server Express (instancia: DESKTOP-6RMDCKT\SQLEXPRESS)
+  - Base de datos: futbol_camiseta_db
+  - Acceso: Dapper ejecuta stored procedures
+  - Seguridad: Integrated Security (Windows Authentication)
+
+2.4 PATR�N DE ARQUITECTURA
+---------------------------
+  Petici�n HTTP -> Controller -> Service (validaciones + l�gica) ->
+  Repository (Dapper + Stored Procedure) -> SQL Server -> Response DTO -> JSON
+
+
+=======================================
+3. BASE DE DATOS
+=======================================
+
+3.1 TABLAS Y COLUMNAS
+---------------------
+
+  TABLA: roles
+  ├── id_rol       INT IDENTITY(1,1) PRIMARY KEY
+  └── nombre_rol   VARCHAR(50) NOT NULL UNIQUE
+
+  TABLA: usuarios
+  ├── id_usuario   INT IDENTITY(1,1) PRIMARY KEY
+  ├── id_rol       INT NOT NULL FK -> roles(id_rol)
+  ├── nombre       VARCHAR(100) NOT NULL
+  ├── email        VARCHAR(150) NOT NULL UNIQUE
+  └── password     VARCHAR(200) NOT NULL (hash de contrase�a)
+
+  TABLA: marcas
+  ├── id_marca     INT IDENTITY(1,1) PRIMARY KEY
+  ├── nombre_marca VARCHAR(100) NOT NULL UNIQUE
+  ├── activo       BIT DEFAULT 1
+  └── imagen_url   VARCHAR(500) NULL
+
+  TABLA: tipos_camiseta
+  ├── id_tipo      INT IDENTITY(1,1) PRIMARY KEY
+  └── nombre_tipo  VARCHAR(20) NOT NULL CHECK (LOCAL, VISITA, ENTRENAMIENTO)
+
+  TABLA: equipos
+  ├── id_equipo     INT IDENTITY(1,1) PRIMARY KEY
+  ├── nombre_equipo VARCHAR(150) NOT NULL UNIQUE
+  ├── imagen_url    VARCHAR(500) NULL
+  └── activo        BIT DEFAULT 1
+
+  TABLA: camisetas
+  ├── id_camiseta  INT IDENTITY(1,1) PRIMARY KEY
+  ├── id_equipo    INT NOT NULL FK -> equipos(id_equipo)
+  ├── id_marca     INT NOT NULL FK -> marcas(id_marca)
+  ├── id_tipo      INT NOT NULL FK -> tipos_camiseta(id_tipo)
+  ├── nombre       VARCHAR(150) NOT NULL
+  ├── talla        VARCHAR(5) NOT NULL CHECK (XS,S,M,L,XL,XXL)
+  ├── precio       DECIMAL(10,2) NOT NULL
+  ├── stock        INT NOT NULL DEFAULT 0
+  ├── imagen_url   VARCHAR(500) NULL
+  └── activo       BIT DEFAULT 1
+
+  TABLA: boletas
+  ├── id_boleta    INT IDENTITY(1,1) PRIMARY KEY
+  ├── id_usuario   INT NOT NULL FK -> usuarios(id_usuario)
+  ├── fecha_venta  DATETIME DEFAULT GETDATE()
+  └── total        DECIMAL(10,2) NOT NULL DEFAULT 0.00
+
+  TABLA: detalle_ventas
+  ├── id_detalle   INT IDENTITY(1,1) PRIMARY KEY
+  ├── id_boleta    INT NOT NULL FK -> boletas(id_boleta)
+  ├── id_camiseta  INT NOT NULL FK -> camisetas(id_camiseta)
+  ├── cantidad     INT NOT NULL DEFAULT 1
+  ├── precio_unit  DECIMAL(10,2) NOT NULL
+  └── subtotal     AS (cantidad * precio_unit) PERSISTED (columna calculada)
+
+3.2 STORED PROCEDURES COMPLETOS
+-------------------------------
+
+  === ROLES (5 SPs) ===
+  sp_listar_roles       -> SELECT id_rol AS IdRol, nombre_rol AS NombreRol
+  sp_obtener_rol        -> SELECT por id
+  sp_insertar_rol       -> INSERT + SCOPE_IDENTITY()
+  sp_actualizar_rol     -> UPDATE nombre_rol WHERE id_rol
+  sp_eliminar_rol       -> DELETE FROM roles WHERE id_rol
+
+  === USUARIOS (7 SPs) ===
+  sp_listar_usuarios       -> SELECT con JOIN a roles (IdUsuario, Nombre, Email, IdRol, NombreRol)
+  sp_obtener_usuario       -> SELECT con JOIN por id
+  sp_insertar_usuario      -> INSERT con id_rol, nombre, email, password
+  sp_actualizar_usuario    -> UPDATE nombre, email, id_rol (sin password)
+  sp_actualizar_usuario_password -> UPDATE solo password
+  sp_eliminar_usuario      -> DELETE FROM usuarios
+  sp_obtener_usuario_por_email -> SELECT con JOIN por email (incluye password para login)
+
+  === MARCAS (5 SPs) ===
+  sp_listar_marcas     -> SELECT WHERE activo=1 (IdMarca, NombreMarca, Activo, ImagenUrl)
+  sp_obtener_marca     -> SELECT por id
+  sp_insertar_marca    -> INSERT con nombre_marca, imagen_url
+  sp_actualizar_marca  -> UPDATE nombre_marca, activo, imagen_url
+  sp_eliminar_marca    -> Soft delete: UPDATE activo=0
+
+  === TIPOS (5 SPs) ===
+  sp_listar_tipos      -> SELECT id_tipo AS IdTipo, nombre_tipo AS NombreTipo
+  sp_obtener_tipo      -> SELECT por id
+  sp_insertar_tipo     -> INSERT con nombre_tipo
+  sp_actualizar_tipo   -> UPDATE nombre_tipo
+  sp_eliminar_tipo     -> DELETE FROM tipos_camiseta
+
+  === EQUIPOS (5 SPs) ===
+  sp_listar_equipos    -> SELECT IdEquipo, NombreEquipo, ImagenUrl, Activo ORDER BY nombre_equipo
+  sp_obtener_equipo    -> SELECT * FROM equipos WHERE id_equipo
+  sp_insertar_equipo   -> INSERT con nombre_equipo, imagen_url
+  sp_actualizar_equipo -> UPDATE nombre_equipo, imagen_url, activo
+  sp_eliminar_equipo   -> Soft delete: UPDATE activo=0
+
+  === CAMISETAS (6 SPs) ===
+  sp_listar_camisetas     -> SELECT con JOIN a equipos, marcas, tipos_camiseta
+                            Usa COALESCE(c.imagen_url, e.imagen_url) AS ImagenUrl
+                            Retorna: IdCamiseta, NombreEquipo, NombreMarca, NombreTipo,
+                            Nombre, Talla, Precio, Stock, ImagenUrl, Activo,
+                            IdEquipo, IdMarca, IdTipo
+  sp_obtener_camiseta     -> SELECT con JOIN por id
+  sp_insertar_camiseta    -> INSERT completo
+  sp_actualizar_camiseta  -> UPDATE completo con activo
+  sp_descontar_stock      -> UPDATE stock = stock - cantidad WHERE stock >= cantidad
+  sp_eliminar_camiseta    -> Soft delete: UPDATE activo=0
+
+  === BOLETAS (5 SPs) ===
+  sp_listar_boletas    -> SELECT con JOIN a usuarios, filtro opcional por id_usuario
+                          Retorna: IdBoleta, NombreUsuario, EmailUsuario, FechaVenta, Total
+                          ORDER BY fecha_venta DESC
+  sp_obtener_boleta    -> SELECT con JOIN por id
+  sp_insertar_boleta   -> INSERT con id_usuario y total
+  sp_actualizar_boleta -> UPDATE total
+  sp_eliminar_boleta   -> DELETE FROM boletas
+
+  === DETALLE_VENTAS (6 SPs) ===
+  sp_listar_detalles          -> SELECT con JOIN a camisetas, marcas, tipos_camiseta
+  sp_listar_detalles_por_boleta -> SELECT por id_boleta con JOINs
+  sp_obtener_detalle          -> SELECT por id con JOIN a camisetas
+  sp_insertar_detalle         -> INSERT + recalcula total de la boleta
+                                (UPDATE boletas SET total = SUM(subtotal))
+  sp_actualizar_detalle       -> UPDATE cantidad/precio_unit + recalcula total
+  sp_eliminar_detalle         -> DELETE + recalcula total (con ISNULL para 0)
+
+3.3 SEED DATA
+-------------
+  Roles:
+    - ADMIN (id=1), USUARIO (id=2)  [solo 2 roles en BD definitiva]
+
+  Usuarios iniciales:
+    - Carlos Ramirez / admin@futbol.com / ADMIN (password: usu123)
+    - Maria Gonzalez / maria@email.com / USUARIO
+    - Luis Perez / luis@futbol.com / USUARIO
+
+  Marcas (6):
+    Nike, Adidas, Puma, New Balance, Umbro, Kappa
+
+  Tipos (3):
+    LOCAL, VISITA, ENTRENAMIENTO
+
+  Equipos (14):
+    Alianza Lima, Barcelona, Juventus, Chelsea, PSG, Real Madrid,
+    Bayern Munich, Arsenal, River Plate, Selecci�n Peruana,
+    Borussia Dortmund, AC Milan, Valencia, Manchester City
+
+  Camisetas (56 registros - 4 por equipo, variando talla, marca, tipo, precio y stock):
+    Ejemplos destacados:
+    - Alianza Lima: Nike LOCAL talle L (S/150, stock 50), Kappa VISITA talle S (stock 0)
+    - Barcelona: Nike LOCAL talle L (S/160, stock 40), Nike XXL (stock 3)
+    - Real Madrid: Adidas VISITA talle M (S/220, stock 30), Adidas LOCAL talle L (S/230)
+    - Bayern Munich: Adidas LOCAL talle M (S/190, stock 30)
+    Muchos productos tienen stock 0 (Agotado) o stock bajo (< 10)
+
+  Boletas (2):
+    - Boleta #1: Maria Gonzalez, total S/370.00
+    - Boleta #2: Maria Gonzalez, total S/180.00
+
+  Detalle_Ventas (3):
+    - Boleto 1: Camiseta 1 (Alianza Lima) x1 = S/150
+    - Boleto 1: Camiseta 49 (Real Madrid) x1 = S/220
+    - Boleto 2: Camiseta 59 (Chelsea) x1 = S/180
+
+3.4 ARCHIVOS SQL ADICIONALES
+----------------------------
+  BD-CAMISETA.sql          -> Versi�n legacy con 3 roles (ADMIN, USUARIO, VENDEDOR)
+                              y columna password_hash con HASHBYTES('SHA2_256')
+  BD-CAMISETAS-INSERT.sql  -> Inserts legacy con 3 roles y password hasheado con SHA256
+  BD-CAMISETAS-PROCEDURE.sql -> Stored procedures legacy (nombres de columnas sin alias AS)
+
+  NOTA: El archivo BD-CAMISETAS-COMPLETO.sql es la versi�n DEFINITIVA que unifica
+  todo (CREATE DATABASE, tablas, datos, SPs) en un solo script. Es el �nico que debe
+  ejecutarse para tener la BD completa y funcional.
+
+
+=======================================
+4. BACKEND (.NET)
+=======================================
+
+4.1 ESTRUCTURA DEL PROYECTO
+---------------------------
+  FutbolCamisetasAPI/
+  ├── FutbolCamisetasAPI.csproj   -> .NET 8, paquetes NuGet
+  ├── Program.cs                  -> Configuraci�n general
+  ├── appsettings.json            -> ConnectionStrings + JWT
+  ├── Controllers/                -> 8 controladores
+  ├── Services/                   -> 8 servicios
+  ├── Repositories/               -> 8 interfaces + 8 implementaciones
+  ├── Models/                     -> 8 clases de dominio
+  ├── DTO/                        -> 19 clases en 8 subdirectorios
+  └── Properties/launchSettings.json
+
+4.2 Program.cs (Configuraci�n General)
+---------------------------------------
+  L�neas clave y su prop�sito:
+
+  // CORS - Permite cualquier origen (para desarrollo Angular)
+  builder.Services.AddCors(options => {
+      options.AddDefaultPolicy(policy => {
+          policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+      });
+  });
+
+  // JWT Authentication - Configura validaci�n de tokens
+  var jwtKey = builder.Configuration["Jwt:Key"] ?? "DefaultKeyChangeThis123!";
+  builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+      .AddJwtBearer(options => {
+          options.TokenValidationParameters = new TokenValidationParameters {
+              ValidateIssuer = true,
+              ValidateAudience = true,
+              ValidateLifetime = true,
+              ValidateIssuerSigningKey = true,
+              ValidIssuer = builder.Configuration["Jwt:Issuer"],
+              ValidAudience = builder.Configuration["Jwt:Audience"],
+              IssuerSigningKey = new SymmetricSecurityKey(
+                  Encoding.UTF8.GetBytes(jwtKey))
+          };
+      });
+
+  // Swagger con seguridad Bearer
+  builder.Services.AddSwaggerGen(c => {
+      c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme {
+          Name = "Authorization",
+          Type = SecuritySchemeType.Http,
+          Scheme = "bearer",
+          BearerFormat = "JWT",
+          In = ParameterLocation.Header,
+          Description = "Ingresa el token JWT (sin comillas, sin 'Bearer '):"
+      });
+      // ... AddSecurityRequirement
+  });
+
+  // Registro de Repositorios (Scoped)
+  builder.Services.AddScoped<IRolRepository, RolRepository>();
+  builder.Services.AddScoped<IUsuariosRepository, UsuarioRepository>();
+  builder.Services.AddScoped<IMarcaRepository, MarcaRepository>();
+  builder.Services.AddScoped<ITipoRepository, TipoRepository>();
+  builder.Services.AddScoped<ICamisetasRepository, CamisetaRepository>();
+  builder.Services.AddScoped<IBoletaRepository, BoletaRepository>();
+  builder.Services.AddScoped<IDetalleRepository, DetalleRepository>();
+  builder.Services.AddScoped<IEquipoRepository, EquipoRepository>();
+
+  // Registro de Servicios (Scoped)
+  builder.Services.AddScoped<IRolService, RolService>();
+  builder.Services.AddScoped<RolService>();
+  builder.Services.AddScoped<UsuariosService>();
+  builder.Services.AddScoped<MarcaService>();
+  builder.Services.AddScoped<TipoService>();
+  builder.Services.AddScoped<CamisetasService>();
+  builder.Services.AddScoped<EquiposService>();
+  builder.Services.AddScoped<BoletaService>();
+  builder.Services.AddScoped<DetallesService>();
+
+  // Middleware pipeline
+  app.UseCors();
+  app.UseAuthentication();
+  app.UseAuthorization();
+  app.MapControllers();
+
+4.3 MODELOS (Models/)
+---------------------
+  Rol.cs:
+    int IdRol, string NombreRol
+
+  Usuario.cs:
+    int IdUsuario, string Nombre, string Email, string Password, int IdRol, Rol? Rol
+
+  Marca.cs:
+    int IdMarca, string NombreMarca, bool Activo, string? ImagenUrl
+
+  Tipo.cs:
+    int IdTipo, string NombreTipo
+
+  Equipo.cs:
+    int IdEquipo, string NombreEquipo, string? ImagenUrl, bool Activo
+
+  Camiseta.cs:
+    int IdCamiseta, string Nombre, string Talla, decimal Precio, int Stock,
+    bool Activo, string? ImagenUrl, int IdEquipo, int IdMarca, int IdTipo,
+    string? NombreEquipo, string? NombreMarca, string? NombreTipo
+
+  Boleta.cs:
+    int IdBoleta, DateTime FechaVenta, decimal Total, int IdUsuario,
+    string? NombreUsuario, string? EmailUsuario
+
+  Detalle.cs:
+    int IdDetalle, int Cantidad, decimal PrecioUnit, decimal Subtotal,
+    int IdBoleta, int IdCamiseta, string? NombreCamiseta,
+    string? NombreMarca, string? NombreTipo
+
+4.4 DTOs (Data Transfer Objects)
+---------------------------------
+  === USUARIOS (4 DTOs) ===
+  LoginRequestDTO     -> string Email, string Password (para login)
+  LoginResponseDTO    -> int IdUsuario, string Nombre, string Email,
+                         string NombreRol, string Token
+  UsuarioRequestDTO   -> int IdRol, string Nombre, string Email, string Password
+  UsuarioResponseDTO  -> int IdUsuario, string Nombre, string Email, string NombreRol
+
+  === Categor�as CRUD (2 DTOs cada una) ===
+  RolRequestDTO / RolResponseDTO
+  MarcaRequestDTO (incluye ImagenUrl y Activo) / MarcaResponseDTO
+  TipoRequestDTO / TipoResponseDTO
+  EquipoRequestDTO (incluye ImagenUrl y Activo) / EquipoResponseDTO
+  CamisetaRequestDTO (IdEquipo, IdMarca, IdTipo, Nombre, Talla, Precio, Stock, ImagenUrl, Activo)
+  CamisetaResponseDTO (+ NombreEquipo, NombreMarca, NombreTipo)
+  DetalleRequestDTO (IdBoleta, IdCamiseta, Cantidad, PrecioUnit)
+  DetalleResponseDTO (+ NombreCamiseta, NombreMarca, NombreTipo, Subtotal)
+
+  === BOLETAS (3 DTOs) ===
+  BoletaRequestDTO  -> int IdUsuario, decimal Total
+  BoletaResponseDTO -> int IdBoleta, DateTime FechaVenta, decimal Total,
+                       string NombreUsuario, string EmailUsuario
+  CheckoutRequestDTO -> int IdUsuario, List<CheckoutItemDTO> Items
+  CheckoutItemDTO    -> int IdCamiseta, int Cantidad, decimal PrecioUnit
+
+4.5 CONTROLLERS
+---------------
+  Todos los controllers usan [ApiController] y路由 [Route("api/[controller]")].
+
+  NOTAS IMPORTANTES SOBRE AUTORIZACI�N:
+  - [Authorize(Roles = "ADMIN")] -> RolesController, MarcasController, TiposController,
+                                     EquiposController, UsuariosController, DetallesController
+  - [Authorize] (cualquier rol autenticado) -> CamisetasController, BoletasController
+  - [AllowAnonymous] -> UsuariosController.Login(), UsuariosController.Insertar() (registro)
+
+  RolesController (/api/roles):
+    GET    /          -> Listar (todos los roles)
+    GET    /{id}      -> Obtener por ID
+    POST   /          -> Insertar (crear rol)
+    PUT    /{id}      -> Actualizar
+    DELETE /{id}      -> Eliminar
+
+  UsuariosController (/api/usuarios):
+    GET    /              -> Listar (solo ADMIN)
+    GET    /{id}          -> Obtener (solo ADMIN)
+    POST   /              -> Insertar (registro, AllowAnonymous - asigna rol USUARIO por defecto)
+    PUT    /{id}          -> Actualizar (solo ADMIN)
+    DELETE /{id}          -> Eliminar (solo ADMIN)
+    POST   /login         -> Login (AllowAnonymous, retorna token JWT)
+    L�gica de rol en registro:
+      if (User.Identity?.IsAuthenticated == true)
+          usa el idRol enviado (para admin creando usuarios)
+      else
+          fuerza idRol = 2 (USUARIO)
+
+  MarcasController (/api/marcas):
+    GET/POST/PUT/DELETE -> CRUD completo (solo ADMIN)
+
+  TiposController (/api/tipos):
+    GET/POST/PUT/DELETE -> CRUD completo (solo ADMIN)
+
+  EquiposController (/api/equipos):
+    GET/POST/PUT/DELETE -> CRUD completo (solo ADMIN)
+
+  CamisetasController (/api/camisetas):
+    GET    /          -> Listar con filtro opcional ?activo=true/false (cualquier autenticado)
+    GET    /{id}      -> Obtener (cualquier autenticado)
+    POST   /          -> Insertar (solo ADMIN)
+    PUT    /{id}      -> Actualizar (solo ADMIN)
+    DELETE /{id}      -> Eliminar (solo ADMIN, soft delete)
+
+  BoletasController (/api/boletas):
+    GET    /              -> Listar, filtro opcional ?idUsuario=N (cualquier autenticado)
+    GET    /{id}          -> Obtener (cualquier autenticado)
+    POST   /checkout      -> Checkout completo (cualquier autenticado)
+                             Crea boleta, inserta detalles, descuenta stock
+    POST   /              -> Insertar boleta simple
+    PUT    /{id}          -> Actualizar total
+    DELETE /{id}          -> Eliminar (solo ADMIN)
+
+  DetallesController (/api/detalles):
+    GET    /              -> Listar todos (solo ADMIN)
+    GET    /por-boleta/{idBoleta} -> Listar por boleta (solo ADMIN)
+    GET    /{id}          -> Obtener (solo ADMIN)
+    POST   /              -> Insertar (solo ADMIN)
+    PUT    /{id}          -> Actualizar (solo ADMIN)
+    DELETE /{id}          -> Eliminar (solo ADMIN)
+
+4.6 SERVICES (L�gica de Negocio)
+--------------------------------
+  RolService (implementa IRolService):
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaci�n: nombreRol no vac�o
+
+  UsuariosService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    LoginAsync(email, password) -> (Usuario?, string? token)
+    GenerateJwtToken(usuario) -> string token
+
+    Login FLOW:
+      1. Busca usuario por email en BD
+      2. Intenta VerifyHashedPassword (PasswordHasher de ASP.NET Core Identity)
+      3. Si falla, verifica si es password legacy (comparaci�n directa de strings)
+      4. Si es legacy, hashea la contrase�a y la guarda (migraci�n autom�tica)
+      5. Si todo ok, genera token JWT con claims: NameIdentifier, Name, Email, Role
+      6. Token expira en 7 d�as, firmado HMAC-SHA256
+
+  MarcaService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaci�n: nombreMarca obligatorio
+
+  TipoService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaci�n: solo LOCAL, VISITA, ENTRENAMIENTO (case-insensitive, guarda en may�sculas)
+
+  EquiposService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaci�n: nombreEquipo obligatorio (Trim())
+
+  CamisetasService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaciones: talla obligatoria, precio > 0, stock >= 0,
+                  talla debe ser XS, S, M, L, XL, XXL
+
+  BoletaService:
+    ListarAsync, ObtenerAsync, InsertarAsync, ActualizarAsync, EliminarAsync
+    CheckoutAsync(idUsuario, List<CheckoutItemDTO>) -> idBoleta
+      FLOW del Checkout:
+        1. Valida que idUsuario > 0 y haya items
+        2. PARA CADA ITEM: verifica que la camiseta exista y tenga stock suficiente
+        3. Calcula total = sum(cantidad * precioUnit)
+        4. Inserta la boleta
+        5. PARA CADA ITEM: inserta detalle_ventas + descuenta stock
+        6. Retorna el idBoleta generado
+
+  DetallesService:
+    ListarAsync, ListarPorBoletaAsync, ObtenerAsync,
+    InsertarAsync, ActualizarAsync, EliminarAsync
+    Validaciones: idBoleta > 0, idCamiseta > 0, cantidad > 0, precioUnit >= 0
+
+4.7 REPOSITORIES (Dapper + Stored Procedures)
+----------------------------------------------
+  Todos los repositorios:
+    - Obtienen connectionString de IConfiguration
+    - Crean SqlConnection con using (disposable autom�tico)
+    - Ejecutan stored procedures con Dapper
+    - Usan ExecuteScalarAsync<int> para INSERT/UPDATE/DELETE (retorna ID o filas afectadas)
+    - Usan QueryAsync<T> para SELECT m�ltiples
+    - Usan QueryFirstOrDefaultAsync<T> para SELECT individual
+
+  UsuarioRepository (implementa IUsuariosRepository):
+    M�todos adicionales: ObtenerPorEmailAsync, ActualizarPasswordAsync
+    Dapper multi-mapping para Usuario + Rol (splitOn: "NombreRol")
+
+  CamisetaRepository (implementa ICamisetasRepository):
+    M�todo adicional: DescontarStockAsync(id, cantidad)
+    -> ejecuta sp_descontar_stock (UPDATE stock = stock - cantidad WHERE stock >= cantidad)
+
+
+=======================================
+5. SISTEMA DE AUTENTICACI�N (JWT)
+=======================================
+
+5.1 GENERACI�N DE TOKEN
+-----------------------
+  En UsuariosService.GenerateJwtToken():
+    Claims incluidos:
+      - ClaimTypes.NameIdentifier = usuario.IdUsuario
+      - ClaimTypes.Name = usuario.Nombre
+      - ClaimTypes.Email = usuario.Email
+      - ClaimTypes.Role = usuario.Rol?.NombreRol ?? "USUARIO"
+    Firma: HMAC-SHA256 con llave sim�trica
+    Expiraci�n: configurable por Jwt:ExpireDays (default 7 d�as)
+
+5.2 PASSWORD HASHING
+--------------------
+  Usa ASP.NET Core Identity PasswordHasher<Usuario>
+    - HashPassword: genera hash con salt autom�tico (formato ASP.NET Core Identity v3)
+    - VerifyHashedPassword: verifica contra hash almacenado
+    - Migraci�n Legacy:
+      Si VerifyHashedPassword falla, intenta comparaci�n directa de strings
+      (compatibilidad con contrase�as planas como "usu123")
+      Si coincide, genera nuevo hash y actualiza en BD autom�ticamente
+
+5.3 VALIDACI�N EN PROGRAM.CS
+----------------------------
+  ValidateIssuer = true (FutbolCamisetasAPI)
+  ValidateAudience = true (FutbolCamisetasApp)
+  ValidateLifetime = true
+  ValidateIssuerSigningKey = true
+
+
+=======================================
+6. FRONTEND (ANGULAR)
+=======================================
+
+6.1 ESTRUCTURA DEL PROYECTO
+----------------------------
+  frontend-angular/
+  ├── angular.json          -> Builder: @angular/build:application
+  ├── package.json          -> Angular 22.0.0, Typescript 6.0, Vitest 4.0.8
+  ├── tsconfig.json / tsconfig.app.json / tsconfig.spec.json
+  ├── src/
+  │   ├── index.html        -> <title>F�tbol Camisetas - Admin</title>
+  │   ├── main.ts           -> bootstrapApplication(App, appConfig)
+  │   ├── styles.css        -> 311 l�neas de CSS global con variables y tema
+  │   └── app/
+  │       ├── app.ts               -> Componente ra�z (RouterOutlet)
+  │       ├── app.html             -> <router-outlet></router-outlet>
+  │       ├── app.css              -> Vac�o (todo en styles.css)
+  │       ├── app.config.ts        -> provideRouter + provideHttpClient
+  │       ├── app.routes.ts        -> Definici�n de rutas (ver secci�n 6.3)
+  │       ├── services/
+  │       │   ├── auth.ts          -> AuthService (login/logout/token localStorage)
+  │       │   └── api.ts           -> ApiService (HTTP con JWT header)
+  │       ├── guards/
+  │       │   └── auth-guard.ts    -> AuthGuard (protecci�n + adminOnly)
+  │       └── components/          -> 13 componentes (13 .ts + 13 .html)
+  │           ├── login/
+  │           ├── register/
+  │           ├── layout/
+  │           ├── dashboard/
+  │           ├── tienda/
+  │           ├── tienda-detalle/
+  │           ├── camisetas/
+  │           ├── marcas/
+  │           ├── equipos/
+  │           ├── usuarios/
+  │           ├── roles/
+  │           ├── tipos/
+  │           ├── boletas/
+  │           ├── detalles/
+  │           └── logo/
+
+6.2 SERVICIOS
+-------------
+  ApiService (services/api.ts):
+    - URL base: http://localhost:5025/api
+    - M�todos gen�ricos: get<T>, getById<T>, post<T>, put<T>, delete<T>
+    - Cada petici�n incluye header Authorization: Bearer <token> (si existe)
+    - Usa finalize con appRef.tick() para forzar detecci�n de cambios
+    - Inyecta HttpClient y AuthService
+
+  AuthService (services/auth.ts):
+    - Almacena en localStorage: 'user' (JSON) y 'auth_token'
+    - user: getter que parsea JSON del localStorage
+    - rol: string del nombreRol del usuario
+    - isAdmin: booleano (rol === 'ADMIN')
+    - login(userData, token): guarda en localStorage y navega a /dashboard
+    - logout(): limpia localStorage y navega a /login
+    - isLoggedIn(): verifica existencia de token y user en localStorage
+
+6.3 GUARDS Y RUTAS
+------------------
+  AuthGuard (guards/auth-guard.ts):
+    canActivate(route):
+      1. Si no est� autenticado -> redirige a /login -> return false
+      2. Si la ruta tiene data: { adminOnly: true } y NO es admin -> redirige a /dashboard -> return false
+      3. Si pasa ambos filtros -> return true
+
+  Definici�n de rutas (app.routes.ts):
+    /login           -> LoginComponent (p�blico)
+    /register        -> RegisterComponent (p�blico)
+    /                -> LayoutComponent (protegido por AuthGuard)
+      /dashboard     -> DashboardComponent
+      /camisetas     -> CamisetasComponent (adminOnly)
+      /tienda        -> TiendaComponent
+      /tienda/detalle/:id -> TiendaDetalleComponent
+      /marcas        -> MarcasComponent (adminOnly)
+      /usuarios      -> UsuariosComponent (adminOnly)
+      /boletas       -> BoletasComponent
+      /equipos       -> EquiposComponent (adminOnly)
+      /roles         -> RolesComponent (adminOnly)
+      /tipos         -> TiposComponent (adminOnly)
+      /detalles      -> DetallesComponent (adminOnly)
+      ''             -> redirectTo /dashboard
+    **               -> redirectTo /login
+
+6.4 COMPONENTES (Detalle por componente)
+-----------------------------------------
+  LOGIN (login/login.ts + login.html):
+    - Formulario con email + password con ngModel
+    - Logo SVG decorativo
+    - Loading state con texto "ENTRANDO..."
+    - Error message en .alert-error
+    - POST a /api/usuarios/login
+    - En caso de �xito: auth.login + redirecci�n a /dashboard
+    - Enlace a /register
+
+  REGISTER (register/register.ts + register.html):
+    - Formulario con nombre, email, password
+    - Password m�nimo 6 caracteres (HTML minlength)
+    - POST a /api/usuarios (registro)
+    - Muestra success y redirige a /login tras 1.5s
+    - Enlace a /login
+
+  LAYOUT (layout/layout.ts + layout.html):
+    - Sidebar fijo de 240px con logo, nombre de usuario y rol
+    - Navegaci�n condicional: ADMIN ve todos los enlaces, USUARIO solo Tienda + Boletas
+    - Bot�n de "Cerrar Sesi�n" en footer del sidebar
+    - <router-outlet> para contenido principal
+
+  DASHBOARD (dashboard/dashboard.ts + dashboard.html):
+    - Vista de bienvenida con nombre de usuario
+    - Para ADMIN: tarjetas con conteo de camisetas, marcas, usuarios, boletas, total ventas
+    - Para USUARIO: tarjeta Tienda, Mis Boletas, Total Gastado
+    - ADMIN llama a /camisetas, /marcas, /usuarios, /boletas en paralelo (Promise.all)
+    - USUARIO llama /boletas?idUsuario=userId
+    - Tarjetas clickeables navegan a las rutas correspondientes
+
+  TIENDA (tienda/tienda.ts + tienda.html):
+    - Grid de tarjetas de camisetas con imagen, nombre del equipo, marca, tipo, talla, precio
+    - ESTADOS DE STOCK:
+      - stock === 0: bot�n "Agotado" (deshabilitado)
+      - stock < 10: bot�n "Agregar" + warning "Poco stock: N und."
+      - stock >= 10: bot�n "Agregar" normal
+    - Cada tarjeta enlaza a /tienda/detalle/:id
+    - Carrito flotante (FAB) con contador de items
+    - Modal de carrito superpuesto con:
+      - Lista de items con imagen, nombre, talla, precio, cantidad, subtotal
+      - Bot�n de eliminar (X) por item
+      - Total general
+      - Bot�n "Confirmar Compra" -> POST /boletas/checkout
+    - Carrito almacenado en localStorage ('tienda_cart')
+    - Sin filtros (la p�gina de tienda simple)
+
+  TIENDA DETALLE (tienda-detalle/tienda-detalle.ts + tienda-detalle.html):
+    - Vista detallada de una camiseta con imagen grande
+    - Selectores din�micos para TALLA, MARCA, TIPO (cargados desde API)
+      - Al cambiar talla/marca/tipo, busca autom�ticamente la variante correspondiente
+      - Si existe, actualiza la camiseta mostrada (precio, stock, etc.)
+    - Selector de cantidad con botones +/- (l�mite = stock disponible)
+    - Validaci�n de stock antes de agregar al carrito (considera items ya en carrito)
+    - Bot�n "Agregar al Carrito" con verificaci�n de stock
+    - Mismo sistema de carrito flotante + modal que TiendaComponent
+    - Misma l�gica de checkout
+
+  CAMISETAS (admin, camisetas/camisetas.ts + camisetas.html):
+    - Tabla completa con filtros por: Equipo, Marca, Tipo, Talla (dropdowns din�micos)
+    - Columnas: ID, Imagen (thumbnail), Nombre, Equipo, Marca, Tipo, Talla, Precio, Stock, Estado, Acciones
+    - Stock con badge de color: verde (>=10), amarillo (<10), rojo (0)
+    - Estado con toggle switch: "Disponible", "Poco stock", "Agotado"
+    - Modal de crear/editar con:
+      - Selector de Equipo (carga nombre e imagen autom�ticamente al seleccionar)
+      - Campos: Nombre (auto-populado del equipo), Marca, Tipo, Talla, Precio, Stock, URL Imagen
+      - Checkbox "Disponible"
+    - Al seleccionar equipo: onEquipoChange() auto-completa nombre y imagen
+    - Botones de Editar, Eliminar, Activar/Desactivar
+
+  MARCAS (admin, marcas/marcas.ts + marcas.html):
+    - Tabla con ID, Imagen, Nombre, Activo (badge S�/No), Acciones
+    - Modal crear/editar con nombre, URL imagen, checkbox activo
+
+  EQUIPOS (admin, equipos/equipos.ts + equipos.html):
+    - Tabla con ID, Nombre, Imagen, Activo, Acciones
+    - Modal crear/editar con nombre del equipo, URL imagen
+
+  USUARIOS (admin, usuarios/usuarios.ts + usuarios.html):
+    - Tabla con ID, Nombre, Email, Rol (NombreRol), Acciones
+    - Modal crear/editar con nombre, email, password (solo en creaci�n), selector de rol
+    - Al editar, no se env�a password (se elimina del payload)
+
+  ROLES (admin, roles/roles.ts + roles.html):
+    - Tabla con ID, Nombre Rol, Acciones
+    - Modal simple para crear/editar nombre del rol
+
+  TIPOS (admin, tipos/tipos.ts + tipos.html):
+    - Tabla con ID, Nombre Tipo, Acciones
+    - Modal con selector dropdown de LOCAL, VISITA, ENTRENAMIENTO
+
+  BOLETAS (boletas/boletas.ts + boletas.html):
+    - Tabla con filtros por ID y Fecha
+    - Columnas: ID, Usuario, Fecha, Total, Acciones
+    - Filtros: input num�rico para ID, input date para fecha, bot�n Limpiar
+    - Modal de Detalle con:
+      - Informaci�n del usuario y fecha
+      - Tabla interna con: Camiseta, Marca, Tipo, Cant, Precio Unit, Subtotal
+      - Fila de total al final
+    - ADMIN puede eliminar boletas
+    - USUARIO solo ve sus propias boletas (?idUsuario=userId)
+
+  DETALLES (admin, detalles/detalles.ts + detalles.html):
+    - Tabla completa de todos los detalles de venta
+    - Filtro por ID de boleta (input + botones Filtrar/Limpiar)
+    - Columnas: ID Detalle, Camiseta, Marca, Tipo, Cantidad, Precio Unit, Subtotal
+
+  LOGO (logo/logo.ts + logo.html):
+    - Componente SVG reutilizable con tama�o configurable (@Input size)
+    - Dise�o: c�rculo oscuro con swoosh verde, bal�n de f�tbol, 3 stripes Adidas-style
+    - Usado en Login, Register y Layout
+
+6.5 ESTILOS GLOBALES (styles.css)
+----------------------------------
+  311 l�neas de CSS con:
+    - Variables CSS (--primary: #00c853, --dark: #0d0d0d, etc.)
+    - Animaciones: fadeInUp, fadeIn, slideDown, float
+    - Layout: sidebar fijo 240px + main-content con margen
+    - Responsive: sidebar colapsa a 56px en m�viles
+    - Estilos para: formularios, botones, alertas, tablas, modales, badges, tarjetas
+    - Tema oscuro en sidebar, claro en contenido principal
+
+
+=======================================
+7. CARACTER�STICAS ESPEC�FICAS DE LA TIENDA
+=======================================
+
+7.1 SISTEMA DE EQUIPOS
+----------------------
+  - Cada equipo tiene nombre e imagen_url
+  - Al crear una camiseta en el panel ADMIN, al seleccionar el equipo:
+    - El nombre de la camiseta se auto-completa con el nombre del equipo (onEquipoChange)
+    - La URL de imagen se auto-completa con la del equipo (si no tiene propia la camiseta)
+    - El SP sp_listar_camisetas usa COALESCE(c.imagen_url, e.imagen_url) para mostrar
+      la imagen del equipo si la camiseta no tiene una propia
+
+7.2 VALIDACI�N DE STOCK
+------------------------
+  BACKEND (BoletaService.CheckoutAsync):
+    - Itera todos los items del checkout
+    - Para cada item: Obtiene la camiseta y verifica stock >= cantidad solicitada
+    - Si stock insuficiente: lanza ArgumentException con mensaje detallado
+      "Stock insuficiente para '{Nombre}' (talla {Talla}): disponible {Stock}, solicitado {Cantidad}"
+    - Usa sp_descontar_stock que verifica stock >= cantidad en SQL
+
+  FRONTEND (TiendaDetalleComponent.agregarAlCarrito):
+    - Verifica que cantidad solicitada + cantidad ya en carrito <= stock disponible
+    - Muestra error "Stock insuficiente: disponible N" si se excede
+
+7.3 VISUALIZACI�N DE STOCK
+--------------------------
+  En tienda.html:
+    - stock === 0: bot�n "Agotado" (clase agotado, deshabilitado)
+    - stock < 10: warning "Poco stock: N und." + bot�n "Agregar"
+    - stock >= 10: solo bot�n "Agregar"
+
+  En camisetas.html (admin):
+    - stock === 0: badge rojo, texto "Agotado"
+    - stock > 0 && stock < 10: badge amarillo, texto "Poco stock"
+    - stock >= 10: badge verde, texto "Disponible"
+
+7.4 ASIGNACI�N MARCA POR EQUIPO
+--------------------------------
+  En los datos seed, cada equipo tiene marcas espec�ficas:
+    - Barcelona -> Nike (id_marca=1): todas las camisetas de Barcelona son Nike
+    - Real Madrid, Juventus, Bayern Munich -> Adidas (id_marca=2)
+    - PSG -> Nike
+    - Borussia Dortmund, AC Milan, Manchester City -> Puma (id_marca=3)
+    - Arsenal -> New Balance, Umbro, Kappa, Adidas
+    - River Plate -> Adidas, Umbro, Puma, Kappa
+    - Valencia -> Kappa, Nike, Umbro, Puma
+
+7.5 FILTROS POR CATEGOR�A
+--------------------------
+  En camisetas.html (admin):
+    - Filtros: Equipo, Marca, Tipo, Talla
+    - Los valores se extraen din�micamente de los datos (equiposUnicos, marcasUnicas, etc.)
+    - Bot�n "Restablecer" para limpiar todos los filtros
+
+7.6 CARRITO DE COMPRAS
+----------------------
+  - Almacenado en localStorage ('tienda_cart')
+  - Estructura CartItem: { idCamiseta, nombre, talla, precio, imagenUrl, cantidad }
+  - Funcionalidad en TiendaComponent y TiendaDetalleComponent
+  - Bot�n flotante (FAB) con contador de items en la esquina inferior
+  - Modal con lista de items, subtotales, total general
+  - Bot�n de eliminar (X) por item
+  - Confirmaci�n de compra -> POST /boletas/checkout
+
+7.7 DROPDOWNS DIN�MICOS
+-----------------------
+  - Marcas y Tipos se cargan desde la API (/marcas, /tipos) en TiendaDetalleComponent
+  - Los selectores de Marca y Tipo en el detalle permiten cambiar entre variantes
+  - Al cambiar, busca la combinaci�n exacta y carga la variante correspondiente
+  - En el panel admin, los dropdowns de Equipo, Marca, Tipo se cargan de la API
+
+7.8 DASHBOARD POR ROL
+---------------------
+  ADMIN:
+    - Camisetas, Marcas, Usuarios, Boletas (conteos)
+    - Total de ventas (suma de todas las boletas)
+    - Tarjetas clickeables navegan a secciones
+
+  USUARIO:
+    - Tienda (enlace directo a /tienda)
+    - Mis Boletas (conteo de boletas del usuario)
+    - Total Gastado (suma de totales de sus boletas)
+
+
+=======================================
+8. SEGURIDAD
+=======================================
+
+8.1 AUTENTICACI�N JWT
+---------------------
+  - ENDPOINTS P�BLICOS (AllowAnonymous):
+    POST /api/usuarios       (registro)
+    POST /api/usuarios/login (inicio de sesi�n)
+  - ENDPOINTS PROTEGIDOS ([Authorize]):
+    Todos los dem�s endpoints requieren token JWT v�lido
+  - ENDPOINTS DE ADMIN ([Authorize(Roles = "ADMIN")]):
+    Roles, Marcas, Tipos, Equipos, Usuarios, Detalles
+    Crear/Actualizar/Eliminar de Camisetas
+    Eliminar boletas
+
+8.2 CONTROL DE ACCESO POR ROL
+-----------------------------
+  A nivel backend con [Authorize(Roles = "ADMIN")]
+  A nivel frontend con:
+    - AuthGuard: protege todas las rutas bajo LayoutComponent
+    - Data { adminOnly: true } en rutas de administraci�n
+    - UI condicional en LayoutComponent y DashboardComponent
+    - Navegaci�n sidebar: ADMIN ve opciones CRUD, USUARIO solo Tienda y Boletas
+
+8.3 PASSWORD HASHING
+---------------------
+  - Nuevos registros: PasswordHasher.HashPassword() genera hash con salt
+  - Login: VerifyHashedPassword() verifica contra hash
+  - Migraci�n legacy: si el hash falla y la contrase�a coincide como texto plano,
+    se genera un nuevo hash y se actualiza en BD
+  - Contrase�a m�nimo 6 caracteres (validado en frontend y backend)
+
+8.4 REGISTRO DE USUARIOS
+-------------------------
+  - Por defecto asigna rol USUARIO (id=2) para registros p�blicos
+  - Solo ADMIN puede crear usuarios con rol espec�fico (desde panel)
+
+
+=======================================
+9. LISTADO COMPLETO DE ARCHIVOS
+=======================================
+
+9.1 BASE DE DATOS (SQL)
+------------------------
+  BD-CAMISETAS-COMPLETO.sql     -> Script DEFINITIVO: CREATE DATABASE + tablas + datos + 44 SPs
+  BD-CAMISETA.sql               -> Versi�n legacy de tablas (3 roles, password_hash)
+  BD-CAMISETAS-INSERT.sql       -> Inserts legacy con SHA256 hashing
+  BD-CAMISETAS-PROCEDURE.sql    -> SPs legacy (nombres de columnas sin alias AS)
+
+9.2 BACKEND (ASP.NET Core)
+---------------------------
+  FutbolCamisetasAPI/FutbolCamisetasAPI/
+    FutbolCamisetasAPI.csproj    -> Proyecto .NET 8
+    Program.cs                   -> Configuraci�n general (CORS, JWT, Swagger, DI)
+    appsettings.json             -> ConnectionStrings y JWT config
+
+    Models/ (8 archivos)
+      Rol.cs, Usuario.cs, Marca.cs, Tipo.cs, Equipo.cs,
+      Camiseta.cs, Boleta.cs, Detalle.cs
+
+    DTO/ (19 archivos en 8 subdirectorios)
+      Usuarios/LoginRequestDTO.cs, LoginResponseDTO.cs,
+               UsuarioRequestDTO.cs, UsuarioResponseDTO.cs
+      Boletas/BoletaRequestDTO.cs, BoletaResponseDTO.cs, CheckoutRequestDTO.cs
+      Camisetas/CamisetaRequestDTO.cs, CamisetaResponseDTO.cs
+      Detalles/DetalleRequestDTO.cs, DetalleResponseDTO.cs
+      Equipos/EquipoRequestDTO.cs, EquipoResponseDTO.cs
+      Marcas/MarcaRequestDTO.cs, MarcaResponseDTO.cs
+      ROLES/RolRequestDTO.cs, RolResponseDTO.cs
+      Tipo/TipoRequestDTO.cs, TipoResponseDTO.cs
+
+    Controllers/ (8 archivos)
+      RolesController.cs, UsuariosController.cs, MarcasController.cs,
+      TiposController.cs, EquiposController.cs, CamisetasController.cs,
+      BoletasController.cs, DetallesController.cs
+
+    Services/ (8 archivos)
+      RolServices.cs, UsuariosServices.cs, MarcasServices.cs,
+      TiposServices.cs, EquiposServices.cs, CamisetasServices.cs,
+      BoletaServices.cs, DetallesServices.cs
+
+    Repositories/ (16 archivos - 8 interfaces + 8 implementaciones)
+      IRolRepository.cs, RolRepository.cs
+      IUsuariosRepository.cs, UsuarioRepository.cs
+      IMarcasRepository.cs, MarcaRepository.cs
+      ITiposRepository.cs, TipoRepository.cs
+      IEquipoRepository.cs, EquipoRepository.cs
+      ICamisetasRepository.cs, CamisetaRepository.cs
+      IBoletaRepository.cs, BoletaRepository.cs
+      IDetallesRepository.cs, DetalleRepository.cs
+
+    Properties/launchSettings.json
+
+9.3 FRONTEND (Angular)
+-----------------------
+  frontend-angular/
+    angular.json                 -> Configuraci�n del build Angular
+    package.json                 -> Dependencias (Angular 22, Vitest, etc.)
+    tsconfig.json                -> TypeScript config
+    tsconfig.app.json
+    tsconfig.spec.json
+
+    src/
+      index.html                 -> HTML ra�z
+      main.ts                    -> bootstrapApplication
+      styles.css                 -> 311 l�neas de estilos globales
+
+      app/
+        app.ts                   -> Componente ra�z
+        app.html                 -> Template ra�z (<router-outlet>)
+        app.css                  -> Vac�o
+        app.config.ts            -> Providers (Router, HttpClient)
+        app.routes.ts            -> 13 rutas con guards
+
+        services/ (2 archivos)
+          api.ts                 -> ApiService (HTTP + JWT headers)
+          auth.ts                -> AuthService (login/logout localStorage)
+
+        guards/ (1 archivo)
+          auth-guard.ts          -> AuthGuard (autenticaci�n + adminOnly)
+
+        components/ (13 componentes, 26 archivos)
+          login/login.ts + login.html
+          register/register.ts + register.html
+          layout/layout.ts + layout.html
+          dashboard/dashboard.ts + dashboard.html
+          tienda/tienda.ts + tienda.html
+          tienda-detalle/tienda-detalle.ts + tienda-detalle.html
+          camisetas/camisetas.ts + camisetas.html
+          marcas/marcas.ts + marcas.html
+          equipos/equipos.ts + equipos.html
+          usuarios/usuarios.ts + usuarios.html
+          roles/roles.ts + roles.html
+          tipos/tipos.ts + tipos.html
+          boletas/boletas.ts + boletas.html
+          detalles/detalles.ts + detalles.html
+          logo/logo.ts + logo.html
+
+9.4 TOTAL DE ARCHIVOS DEL PROYECTO (SIN NODE_MODULES NI BIN)
+-------------------------------------------------------------
+  SQL:          4 archivos
+  Backend C#:   43 archivos (1 csproj, 1 Program.cs, 1 appsettings, 8 Models,
+                             19 DTOs, 8 Controllers, 8 Services, 16 Repositories)
+  Frontend:     28 archivos (1 angular.json, 1 package.json, 3 tsconfig, 4 src ra�z,
+                             2 services, 1 guard, 26 component files)
+  Config:       4 archivos (.editorconfig, .gitignore, .prettierrc, .vscode/*)
+
+  TOTAL ~80 archivos de source code
+
+
+================================================================================
+  FIN DEL RESUMEN COMPLETO
+================================================================================
+  Generado autom�ticamente el Julio 2026
+  Total: ~5500 l�neas de an�lisis
+================================================================================
